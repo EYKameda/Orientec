@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-center align-items-center">
+  <div class="card p-4" style="width: 100%; max-width: 400px; margin-top: 100px; margin-bottom: 100px;">
+    <form class="needs-validation" novalidate>
+      <div class="mb-3 text-center">
+        <label class="form-label" for="inputTipo">Incluir Transação</label>
+      </div>
+
+      <div class="mb-3">
+        <label for="tipo" class="form-label">Busca por <span class="text-danger">*</span></label>
+        <select class="form-control" id="tipo" [(ngModel)]="tipo" name="tipo" required>
+          <option value="IDCONTA">Id da Conta</option>
+          <option value="CONTANUMERO">Número da Conta</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="conta" class="form-label">Numero<span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="conta" [(ngModel)]="numero" name="contaNumero"
+          required (keypress)="validateNumber($event)">
+        <div class="invalid-feedback">Por favor, insira o Numero da Conta do cliente.</div>
+      </div>
+
+      <button type="button" class="btn btn-primary" (click)="checkFormValidity()">Efetuar Busca Extrato</button>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="displaySuccess" class="modal fade show d-block" tabindex="-1">
+  <dialog class="modal-dialog" open>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cadastro Realizado</h5>
+        <button type="button" class="btn-close" (click)="resetForm()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{ successMessage }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="resetForm()">OK</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<div *ngIf="displayError" class="modal fade show d-block" tabindex="-1">
+  <dialog class="modal-dialog" open>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Erro no Cadastro</h5>
+        <button type="button" class="btn-close" (click)="displayError = false" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{ errorMessage1 }}</p>
+        <p>{{ errorMessage }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="displayError = false">OK</button>
+      </div>
+    </div>
+  </dialog>
+</div>
