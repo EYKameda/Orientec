@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -17,6 +17,9 @@ import { TransacaoComponent } from './conta/transacao/transacao.component';
 import { BodyComponent } from './shared/body/body.component';
 import { FooterComponent } from './shared/footer/footer.component';
 import { HeaderComponent } from './shared/header/header.component';
+import { LoginComponent } from './auth/login/login.component';
+import { AcessoNegadoComponent } from './auth/acesso-negado/acesso-negado.component';
+import { AuthInterceptor } from './auth/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -28,7 +31,9 @@ import { HeaderComponent } from './shared/header/header.component';
     HeaderComponent,
     ClienteComponent,
     AssociacaoComponent,
-    TransacaoComponent
+    TransacaoComponent,
+    LoginComponent,
+    AcessoNegadoComponent
   ],
   imports: [
     BrowserModule,
@@ -47,6 +52,11 @@ import { HeaderComponent } from './shared/header/header.component';
     ])
   ],
   providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
   ],
   bootstrap: [AppComponent]
 })

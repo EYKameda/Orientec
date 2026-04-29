@@ -1,0 +1,72 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>Login do Funcionário</h2>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Mensagem de erro -->
+      <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ error }}
+        <button
+          type="button"
+          class="btn-close"
+          (click)="error = null"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <!-- Campo de Login -->
+      <div class="form-group mb-3">
+        <label for="login" class="form-label">Login</label>
+        <input
+          type="text"
+          class="form-control"
+          id="login"
+          formControlName="login"
+          [class.is-invalid]="submitted && f['login'].errors"
+          placeholder="Digite seu login"
+          [disabled]="loading"
+        />
+        <div *ngIf="submitted && f['login'].errors" class="invalid-feedback d-block">
+          <div *ngIf="f['login'].errors['required']">Login é obrigatório</div>
+        </div>
+      </div>
+
+      <!-- Campo de Senha -->
+      <div class="form-group mb-3">
+        <label for="senha" class="form-label">Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          id="senha"
+          formControlName="senha"
+          [class.is-invalid]="submitted && f['senha'].errors"
+          placeholder="Digite sua senha"
+          [disabled]="loading"
+        />
+        <div *ngIf="submitted && f['senha'].errors" class="invalid-feedback d-block">
+          <div *ngIf="f['senha'].errors['required']">Senha é obrigatória</div>
+        </div>
+      </div>
+
+      <!-- Botão de Login -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="loading"
+      >
+        <span *ngIf="!loading">Entrar</span>
+        <span *ngIf="loading">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Entrando...
+        </span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p class="text-muted">Sistema de Gerenciamento de Funcionários</p>
+    </div>
+  </div>
+</div>
+

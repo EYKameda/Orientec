@@ -1,6 +1,8 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
   <div class="container">
-    <a class="navbar-brand" href="#">Logo</a>
+    <a class="navbar-brand fw-bold" href="#">
+      <span class="text-primary">Orientec</span>
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
       aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -9,23 +11,23 @@
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
         <li class="nav-item">
-          <a class="nav-link disabled" aria-current="page" routerLink="/">Home</a>
+          <a class="nav-link" aria-current="page" routerLink="/">Home</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/cliente">Cadastro Cliente</a>
+          <a class="nav-link" aria-current="page" routerLink="/cliente">Cadastro Cliente</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/conta">Criação Conta</a>
+          <a class="nav-link" aria-current="page" routerLink="/conta">Criação Conta</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/transacao">Incluir Transação</a>
+          <a class="nav-link" aria-current="page" routerLink="/transacao">Incluir Transação</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/extrato">Extrato</a>
+          <a class="nav-link" aria-current="page" routerLink="/extrato">Extrato</a>
         </li>
 
         <li class="nav-item">
@@ -33,10 +35,29 @@
         </li>
       </ul>
 
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
+      <!-- Seção de Autenticação -->
+      <div class="d-flex align-items-center gap-3">
+        <div *ngIf="authUser$ | async as user" class="user-info">
+          <span class="badge bg-primary me-2">
+            <i class="fas fa-user-circle me-1"></i>
+            {{ user.funcionario.nome }}
+          </span>
+          <button
+            class="btn btn-outline-danger btn-sm"
+            (click)="logout()"
+            title="Fazer logout"
+          >
+            <i class="fas fa-sign-out-alt me-1"></i>
+            Sair
+          </button>
+        </div>
+        <div *ngIf="!(authUser$ | async)" class="user-info">
+          <a class="btn btn-primary btn-sm" routerLink="/login">
+            <i class="fas fa-sign-in-alt me-1"></i>
+            Login
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
